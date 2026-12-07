@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowDownIcon, ArrowUpRightIcon } from "lucide-react";
-import { HeroTitle } from "@/components/motion/hero-title";
+import { ArrowDownIcon } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { PostRow } from "@/components/post-row";
@@ -21,145 +20,95 @@ export default function HomePage() {
   const featuredProjects = getFeaturedProjects(3);
   const projects =
     featuredProjects.length > 0 ? featuredProjects : getPublishedProjects(3);
-  const [featured, ...rest] = projects;
-  const sentences = profile.bio.split(/(?<=[.!?])\s+/);
-  const intro = sentences.slice(0, 2).join(" ");
 
   return (
-    <>
-      <section className="shell flex min-h-[calc(88svh-6rem)] flex-col justify-center py-12 md:min-h-[calc(88svh-7rem)] md:py-16">
-        <div className="flex flex-1 flex-col justify-center py-12 lg:py-16">
-          <div className="max-w-[68rem]">
-            <HeroTitle headline={profile.headline} />
-          </div>
-          <div className="mt-7 max-w-sm lg:ml-auto">
-            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
-              {intro}
-            </p>
-            <div className="mt-6 flex flex-col items-start gap-2.5">
-              <a
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 text-sm font-medium link-quiet"
-              >
-                {profile.email}
-                <ArrowUpRightIcon className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-              <span className="text-xs text-muted-foreground">
-                {profile.role}
-              </span>
-              <span className="text-xs text-muted-foreground">
-                {profile.location}
-                {profile.availability && (
-                  <>
-                    <span aria-hidden> · </span>
-                    {profile.availability}
-                  </>
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+    <div className="shell max-w-5xl">
+      <section aria-labelledby="intro" className="py-12 md:pt-20 md:pb-16">
+        <p className="text-base text-muted-foreground">
+          {profile.name} <span aria-hidden="true">·</span> {profile.location}
+        </p>
+        <h1 id="intro" className="display-xl mt-4 max-w-4xl text-balance [overflow-wrap:anywhere]">
+          {profile.headline.trim().replace(/[.!]$/, "")}
+        </h1>
+        <p className="mt-5 text-base text-muted-foreground md:text-lg">
+          {profile.role}
+          {profile.availability && (
+            <>
+              <span aria-hidden="true"> · </span>
+              {profile.availability}
+            </>
+          )}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
-            href="/projects"
+            href="#work"
             className={cn(
-              buttonVariants({ variant: "default" }),
-              "h-10 gap-2 rounded-sm px-4 text-xs",
+              buttonVariants(),
+              "h-11 gap-2 px-4 transition-colors duration-150 hover:bg-primary-hover",
             )}
           >
             Selected work
-            <ArrowDownIcon className="size-3.5" />
+            <ArrowDownIcon className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
+          <a
+            href={`mailto:${profile.email}`}
+            className="break-all py-2 text-sm font-medium underline-offset-4 hover:underline"
+          >
+            {profile.email}
+          </a>
         </div>
       </section>
 
-      <section className="shell py-20 md:py-28">
+      <section id="work" aria-labelledby="work-title" className="scroll-mt-8 border-t border-border py-8 md:py-12">
         <SectionHeading
-          title="Selected work."
-          description="A selection of product design, front-end development, and systems work."
+          id="work-title"
+          title="Selected work"
           action={{ href: "/projects", label: "All projects" }}
         />
-
-        {featured && (
-          <div className="mt-10 md:mt-12">
-            <ProjectCard project={featured} wide priority />
-          </div>
-        )}
-
-        {rest.length > 0 && (
-          <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">
-            {rest.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+        {projects.length > 0 ? (
+          <ul className="mt-4 divide-y divide-border md:mt-6">
+            {projects.map((project, index) => (
+              <li key={project.id} className="py-5">
+                <ProjectCard project={project} wide priority={index === 0} />
+              </li>
             ))}
-          </div>
-        )}
-
-        {projects.length === 0 && (
-          <p className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
-            New work is on its way. Check back soon.
-          </p>
+          </ul>
+        ) : (
+          <p className="mt-6 text-sm text-muted-foreground">No projects published yet</p>
         )}
       </section>
 
       {posts.length > 0 && (
-        <section className="border-y border-border bg-card/45">
-          <div className="shell py-20 md:py-28">
-            <SectionHeading
-              title="Notes and ideas."
-              description="Writing about design, code, and making things for the web."
-              action={{ href: "/blog", label: "All writing" }}
-            />
-            <div className="mt-10 md:mt-12">
-              {posts.map((post) => <PostRow key={post.id} post={post} />)}
-              <div className="border-t border-border" />
-            </div>
+        <section aria-labelledby="writing-title" className="border-t border-border py-8 md:py-12">
+          <SectionHeading
+            id="writing-title"
+            title="Writing"
+            action={{ href: "/blog", label: "All writing" }}
+          />
+          <div className="mt-6">
+            {posts.map((post) => <PostRow key={post.id} post={post} />)}
           </div>
         </section>
       )}
 
-      <section id="about" className="shell scroll-mt-24 py-20 md:py-28">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-12">
-            <h2 className="display-lg max-w-3xl text-balance">A little about me.</h2>
-            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              {profile.bio}
-            </p>
-
-            <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">
-              <div>
-                <dt className="label-mono">Based in</dt>
-                <dd className="mt-2 text-sm">{profile.location}</dd>
-              </div>
-              <div>
-                <dt className="label-mono">Focus</dt>
-                <dd className="mt-2 text-sm">Fullstack development and conversion optimization</dd>
-              </div>
-              <div className="sm:col-span-2">
-                <dt className="label-mono">Tools &amp; technologies</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Laravel · React · Next.js · TypeScript · jQuery · WordPress · Google Optimize · CleverTap · Mailchimp · Figma · Adobe XD
-                </dd>
-              </div>
-              {profile.availability && <div>
-                <dt className="label-mono">Currently</dt>
-                <dd className="mt-2 text-sm">{profile.availability}</dd>
-              </div>}
-              <div>
-                <dt className="label-mono">Contact</dt>
-                <dd className="mt-2 text-sm">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="link-quiet text-foreground"
-                  >
-                    {profile.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
+      <section id="about" aria-labelledby="about-title" className="scroll-mt-8 border-t border-border py-8 md:py-12">
+        <SectionHeading id="about-title" title="About me" />
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground">
+          {profile.bio}
+        </p>
+        <dl className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+          <div>
+            <dt className="font-medium">Focus</dt>
+            <dd className="mt-1 text-muted-foreground">Fullstack development and conversion optimization</dd>
           </div>
-        </div>
+          <div>
+            <dt className="font-medium">Tools and technologies</dt>
+            <dd className="mt-1 leading-relaxed text-muted-foreground">
+              Laravel · React · Next.js · TypeScript · jQuery · WordPress · Google Optimize · CleverTap · Mailchimp · Figma · Adobe XD
+            </dd>
+          </div>
+        </dl>
       </section>
-    </>
+    </div>
   );
 }

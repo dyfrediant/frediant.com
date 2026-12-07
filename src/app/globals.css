@@ -36,6 +36,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover, var(--primary));
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -160,63 +161,72 @@
 
 @layer components {
   .site-theme {
-    --background: #f7f7f4;
-    --foreground: #20231f;
-    --card: #fbfbf8;
-    --card-foreground: #20231f;
-    --popover: #fbfbf8;
-    --popover-foreground: #20231f;
-    --primary: #20231f;
-    --primary-foreground: #f7f7f4;
-    --secondary: #eceee9;
-    --secondary-foreground: #20231f;
-    --muted: #eeefeb;
-    --muted-foreground: #656b64;
-    --accent: #42654c;
-    --accent-foreground: #f7f7f4;
-    --border: #dedfda;
-    --input: #d7d9d2;
-    --ring: #758174;
-    --radius: 0.3rem;
+    --background: #faf8f5;
+    --foreground: #211e1c;
+    --card: #fffdfb;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: #ad281f;
+    --primary-hover: #932119;
+    --primary-foreground: #fff8f5;
+    --secondary: #f0ebe6;
+    --secondary-foreground: var(--foreground);
+    --muted: var(--secondary);
+    --muted-foreground: #655c55;
+    --accent: var(--primary);
+    --accent-foreground: var(--primary-foreground);
+    --border: #e5ded7;
+    --input: #dbd2ca;
+    --ring: var(--accent);
+    --radius: 0.5rem;
     color-scheme: light;
+    font-family: var(--font-instrument-sans), system-ui, sans-serif;
   }
 
   .dark .site-theme {
-    --background: #141714;
-    --foreground: #eff1ec;
-    --card: #191d19;
-    --card-foreground: #eff1ec;
-    --popover: #1b201b;
-    --popover-foreground: #eff1ec;
-    --primary: #eff1ec;
-    --primary-foreground: #141714;
-    --secondary: #242a24;
-    --secondary-foreground: #eff1ec;
-    --muted: #202520;
-    --muted-foreground: #a2aa9f;
-    --accent: #a4c3a5;
-    --accent-foreground: #101510;
-    --border: #303730;
-    --input: #394139;
-    --ring: #869588;
+    --background: #191715;
+    --foreground: #f4ede7;
+    --card: #201d1b;
+    --primary: #ff847b;
+    --primary-hover: #ff9e95;
+    --primary-foreground: #30100d;
+    --secondary: #2a2522;
+    --muted-foreground: #b9ada4;
+    --border: #38302b;
+    --input: #494039;
     color-scheme: dark;
   }
 
-  .site-theme .display-xl {
-    font-size: clamp(3rem, 6.2vw, 5.5rem);
-    line-height: 0.99;
-    letter-spacing: -0.045em;
+  .site-theme ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 
-  .site-theme .display-lg {
-    font-size: clamp(2.25rem, 4.6vw, 4rem);
-    line-height: 1.04;
+  .site-theme :is(.display-xl, .display-lg, .display-md, .display-sm, .article h2, .article h3) {
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  .site-theme .display-xl {
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    line-height: 1.06;
     letter-spacing: -0.035em;
   }
 
+  .site-theme .display-lg {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
   .site-theme .label-mono {
-    font-size: 0.625rem;
-    letter-spacing: 0.12em;
+    font-family: inherit;
+    font-size: 0.75rem;
+    line-height: 1.333;
+    letter-spacing: normal;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
   }
 
   .site-demo-notice {

@@ -25,7 +25,7 @@ export function ProjectCard({
       {project.coverImage && (
         <div
           className={cn(
-            "relative overflow-hidden rounded-sm border border-border bg-muted",
+            "relative mb-4 overflow-hidden rounded-xl border border-border bg-muted",
             wide ? "aspect-[16/9]" : "aspect-[4/3]",
           )}
         >
@@ -38,31 +38,27 @@ export function ProjectCard({
                 ? "(max-width: 768px) 100vw, 1200px"
                 : "(max-width: 768px) 100vw, 50vw"
             }
-            className="transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
           />
-          <span className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-sm bg-background/90 text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-            <ArrowUpRightIcon className="size-4" />
-          </span>
         </div>
       )}
 
-      <div className={cn("mt-4 flex items-start justify-between gap-6", !project.coverImage && "border-t border-border pt-4")}>
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <div className="flex items-baseline gap-3">
-            <h3 className="font-sans text-lg font-medium tracking-tight md:text-xl">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="text-lg font-medium transition-colors duration-150 group-hover:text-accent md:text-xl">
               {project.title}
             </h3>
-            {project.year && <span className="text-xs text-muted-foreground">{project.year}</span>}
+            {project.year && <span className="text-xs text-muted-foreground tabular-nums">{project.year}</span>}
           </div>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
             {project.summary}
           </p>
         </div>
-        <ArrowUpRightIcon className="mt-1 size-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+        <ArrowUpRightIcon className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors duration-150 group-hover:text-accent" strokeWidth={1.5} aria-hidden="true" />
       </div>
 
       {tech.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+        <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
           {tech.map((item) => (
             <li key={item} className="text-xs text-muted-foreground">
               {item}

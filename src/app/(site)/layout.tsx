@@ -14,11 +14,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
-      <SiteHeader brand={profile.brand} email={profile.email} hasWriting={hasWriting} />
+      <SiteHeader brand={profile.brand} hasWriting={hasWriting} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter profile={profile} hasWriting={hasWriting} />
+      <SiteFooter profile={profile} />
     </div>
   );
 }
