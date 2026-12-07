@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: profile.headline,
     },
     icons: {
-      icon: "/icon.svg",
+      icon: { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
     },
     alternates: {
       types: {

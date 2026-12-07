@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#191710"/>
-  <text x="31" y="47" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#F3EFE6" text-anchor="middle">f</text>
-  <circle cx="47" cy="43" r="4.5" fill="#E8481C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Frediant</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #ff847b; }
+    }
+  </style>
+  <path fill="#ad281f" d="M52 88A56 56 0 0 1 108 32H220V48A28 28 0 0 1 192 76H120A20 20 0 0 0 100 96V108H182V124A28 28 0 0 1 154 152H100V184A40 40 0 0 1 60 224H52Z"/>
 </svg>

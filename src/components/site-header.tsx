@@ -25,7 +25,11 @@ export function SiteHeader({
   return (
     <header className="border-b border-border">
       <div className="shell grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-4 py-2 sm:grid-cols-[1fr_auto_auto]">
-        <Link href="/" className="w-fit py-2 text-lg font-semibold">
+        <Link href="/" className="inline-flex w-fit items-center gap-1.5 py-2 text-lg font-semibold">
+          <span
+            aria-hidden="true"
+            className="size-7 shrink-0 bg-accent mask-[url(/icon.svg)] mask-contain mask-center mask-no-repeat"
+          />
           {brand}
         </Link>
 
