@@ -52,8 +52,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
 
   return (
-    <>
-      <header className="shell pt-8 md:pt-10">
+    <div className="shell max-w-5xl">
+      <header className="pt-8 md:pt-10">
         <div className="flex items-center justify-between gap-4 border-t border-border pt-5">
           <Link
             href="/projects"
@@ -124,25 +124,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </header>
 
       {project.coverImage && (
-        <div className="shell mt-12 md:mt-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-muted md:aspect-[3/2]">
-            <CoverImage
-              src={project.coverImage}
-              alt={`${project.title} cover`}
-              priority
-              sizes="(max-width: 1200px) 100vw, 1200px"
-            />
-          </div>
+        <div className="relative mt-12 aspect-video overflow-hidden rounded-sm border border-border bg-muted md:mt-16">
+          <CoverImage
+            src={project.coverImage}
+            alt={`${project.title} cover`}
+            priority
+            sizes="(min-width: 1024px) 944px, 92vw"
+          />
         </div>
       )}
 
       {project.content && (
-        <div className="shell mt-16 grid gap-16 md:mt-24 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-8">
             <Markdown content={project.content} />
           </div>
 
-          <aside className="lg:col-span-4 lg:col-start-9">
+          <aside className="lg:col-span-4">
             <div className="sticky top-28 border-t border-border pt-6">
               <p className="label-mono">Project details</p>
               <dl className="mt-5 space-y-5">
@@ -197,7 +195,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       )}
 
-      <section className="shell mt-24 md:mt-32">
+      <section className="mt-24 md:mt-32">
         <div className="flex items-center justify-between gap-4 border-t border-border pt-5">
           <span className="label-mono">Next project</span>
           <Link
@@ -223,6 +221,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </p>
         )}
       </section>
-    </>
+    </div>
   );
 }

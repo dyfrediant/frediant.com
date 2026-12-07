@@ -1,5 +1,6 @@
 import { db } from "../src/lib/db";
 import { posts, profile, projects } from "../src/lib/db/schema";
+import { projectCovers } from "./project-covers";
 
 const importedProjects = [
   {
@@ -120,7 +121,6 @@ const importedProjects = [
     slug: "love-bonito-csr-rating",
     title: "Love, Bonito — CSR Rating",
     summary: "Fullstack, UI/UX, and DevOps project using Laravel and jQuery. Internal use only.",
-    coverImage: null,
     role: "Fullstack, UI/UX, DevOps",
     tech: "Laravel, jQuery",
     liveUrl: null,
@@ -129,7 +129,6 @@ const importedProjects = [
     slug: "love-bonito-asset-management",
     title: "Love, Bonito — Asset Management",
     summary: "Fullstack, UI/UX, and DevOps project using Laravel and jQuery. Internal use only.",
-    coverImage: null,
     role: "Fullstack, UI/UX, DevOps",
     tech: "Laravel, jQuery",
     liveUrl: null,
@@ -138,7 +137,6 @@ const importedProjects = [
     slug: "love-bonito-return-receipt",
     title: "Love, Bonito — Return Receipt",
     summary: "Fullstack, UI/UX, and DevOps project using Laravel and jQuery. Internal use only.",
-    coverImage: null,
     role: "Fullstack, UI/UX, DevOps",
     tech: "Laravel, jQuery",
     liveUrl: null,
@@ -147,7 +145,6 @@ const importedProjects = [
     slug: "love-bonito-career-page",
     title: "Love, Bonito — Career Page",
     summary: "Fullstack, UI/UX, and DevOps project using Laravel and jQuery. Site no longer available.",
-    coverImage: null,
     role: "Fullstack, UI/UX, DevOps",
     tech: "Laravel, jQuery",
     liveUrl: null,
@@ -156,7 +153,6 @@ const importedProjects = [
     slug: "love-bonito-blog",
     title: "Love, Bonito — Blog",
     summary: "Fullstack, UI/UX, and DevOps project using WordPress. Site no longer available.",
-    coverImage: null,
     role: "Fullstack, UI/UX, DevOps",
     tech: "WordPress",
     liveUrl: null,
@@ -194,6 +190,7 @@ db.insert(projects)
   .values(
     importedProjects.map((project, index) => ({
       ...project,
+      coverImage: projectCovers[project.slug] ?? null,
       content: "",
       year: "",
       repoUrl: null,

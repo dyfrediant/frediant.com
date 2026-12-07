@@ -3,7 +3,6 @@ import { ArrowUpRightIcon } from "lucide-react";
 import type { Project } from "@/lib/db/schema";
 import { parseList } from "@/lib/content";
 import { CoverImage } from "@/components/cover-image";
-import { cn } from "@/lib/utils";
 
 export function ProjectCard({
   project,
@@ -23,12 +22,7 @@ export function ProjectCard({
       aria-label={`${project.title} — view project`}
     >
       {project.coverImage && (
-        <div
-          className={cn(
-            "relative mb-4 overflow-hidden rounded-xl border border-border bg-muted",
-            wide ? "aspect-[16/9]" : "aspect-[4/3]",
-          )}
-        >
+        <div className="relative mb-4 aspect-video overflow-hidden rounded-xl border border-border bg-muted">
           <CoverImage
             src={project.coverImage}
             alt={`${project.title} cover`}

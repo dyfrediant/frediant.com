@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "db:push": "node scripts/ensure-data.mjs && drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts",
+    "db:backfill-project-covers": "node --import tsx scripts/backfill-project-covers.ts",
     "db:setup": "npm run db:push && npm run db:seed"
   },
   "dependencies": {
